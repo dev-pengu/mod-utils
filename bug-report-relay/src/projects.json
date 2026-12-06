@@ -1,0 +1,15 @@
+{
+  "oc_overclocked": {
+    "name": "OpenComputers: Overclocked",
+    "repo": "dev-pengu/OpenComputersOverclocked",
+    "labels": ["from-game", "needs-triage"],
+    "categories": {
+      "crash": "crash",
+      "bug": "bug",
+      "visual": "visual",
+      "slow": "performance",
+      "other": null
+    },
+    "minecraftAuth": "optional"
+  }
+}

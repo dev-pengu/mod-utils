@@ -1,0 +1,22 @@
+name = "bug-report-relay"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+# Logs of the last requests in the Cloudflare dashboard (Workers > bug-report-relay > Logs).
+observability = { enabled = true }
+
+# Secrets, set with `npx wrangler secret put <NAME>` (never in this file):
+#   GITHUB_APP_ID           the GitHub App's id
+#   GITHUB_APP_PRIVATE_KEY  the App's private key, the whole .pem file
+#   <discordWebhookSecret>  optional, per project in src/projects.json
+
+# A few reports a minute per sender (IP address, and Minecraft account when verified) and project.
+[[ratelimits]]
+name = "SENDER_LIMIT"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }
+
+# At most this many reports a minute per project, under GitHub's limits for creating content.
+[[ratelimits]]
+name = "PROJECT_LIMIT"
+namespace_id = "1002"
+simple = { limit = 20, period = 60 }

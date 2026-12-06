@@ -1,0 +1,11 @@
+{
+  "name": "mod-utils",
+  "private": true,
+  "workspaces": [
+    "bug-report-relay"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces",
+    "check": "npm run check --workspaces"
+  }
+}
